@@ -33,6 +33,13 @@
       color: #0f172a;
       line-height: 1.65;
       overflow-x: hidden;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    @media (min-width: 992px) {
+      body.gr-body {
+        padding-bottom: 0;
+      }
     }
 
     /* Minimal layout primitives so offline rendering remains crisp even without CDN */
@@ -169,6 +176,27 @@
       color: #0f766e;
     }
 
+    .gr-quick-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .gr-quick-pill:hover,
+    .gr-quick-pill:focus {
+      border-color: #0f766e;
+      background-color: #f0fdfa;
+      color: #0f766e;
+    }
+
     .gr-status-badge {
       display: inline-flex;
       align-items: center;
@@ -239,8 +267,26 @@
       background-color: #ffffff;
       border: 1px solid #e2e8f0;
       border-radius: 1rem;
-      box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 12px 30px -18px rgba(15, 23, 42, 0.22);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gr-card:hover {
+      transform: translateY(-2px);
+      border-color: #5eead4;
+      box-shadow: 0 16px 34px -18px rgba(15, 118, 110, 0.24);
+    }
+
+    .gr-card-done {
+      background-color: #f0fdfa;
+      border-color: #5eead4;
+    }
+
+    .gr-kpi-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.8rem;
     }
 
     .gr-card:hover {
@@ -326,15 +372,112 @@
       color: #334155;
       font-weight: 600;
       font-size: 0.9rem;
-      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
       border-radius: 0.75rem;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      scroll-snap-align: start;
     }
 
     .gr-filter-btn.is-active {
       background-color: #0f766e;
       border-color: #0f766e;
       color: #ffffff;
+    }
+
+    .gr-snap-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0.5rem;
+      padding-bottom: 0.35rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .gr-snap-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .gr-snap-strip {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+    }
+
+    .gr-reader-sheet {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      padding: 1.15rem 1.35rem;
+      font-size: 16px;
+    }
+
+    .gr-mobile-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1050;
+      background-color: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #cbd5e1;
+      padding: 0.35rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom, 0px));
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.25rem;
+      box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 992px) {
+      .gr-mobile-nav {
+        display: none;
+      }
+    }
+
+    .gr-mobile-nav-btn {
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      color: #334155;
+      border-radius: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gr-mobile-nav-btn.is-active,
+    .gr-mobile-nav-btn:hover {
+      background-color: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .gr-offcanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1085;
+      background-color: rgba(15, 23, 42, 0.52);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .gr-offcanvas-panel {
+      width: min(86vw, 340px);
+      height: 100%;
+      background-color: #ffffff;
+      padding: 1.25rem;
+      overflow-y: auto;
+      box-shadow: -12px 0 32px rgba(15, 23, 42, 0.2);
     }
 
     .gr-progress {
@@ -532,6 +675,8 @@
     @media print {
       .gr-no-print,
       .gr-navbar,
+      .gr-mobile-nav,
+      .gr-offcanvas,
       .gr-toast,
       .gr-modal-backdrop {
         display: none !important;
@@ -568,7 +713,7 @@
       </a>
 
       <div class="d-flex flex-wrap align-items-center gap-1 gr-no-print">
-        <a href="#docs-library" class="gr-nav-link">মাস্টার ডকস (১৪)</a>
+        <a href="#docs-library" class="gr-nav-link">মাস্টার ডকস (১৮)</a>
         <a href="#doc-viewer-workspace" class="gr-nav-link">ডক ভিউয়ার</a>
         <a href="#plan" class="gr-nav-link">৭ দিনের প্ল্যান</a>
         <a href="#model-test" class="gr-nav-link">মডেল টেস্ট</a>
@@ -597,6 +742,18 @@
         <button type="button" id="grPrintPageBtn" class="btn btn-sm gr-btn-primary">
           প্রিন্ট / PDF
         </button>
+      </div>
+
+      <div class="w-100 d-flex flex-wrap align-items-center gap-1 pt-2 border-top gr-no-print" aria-label="দ্রুত বিষয় লিংক">
+        <span class="small fw-semibold text-secondary me-1">দ্রুত জাম্প:</span>
+        <div class="gr-snap-strip flex-fill">
+          <a href="#docs-library" class="gr-quick-pill" onclick="jumpToCategory('Bengali')">বাংলা গাইড (৪)</a>
+          <a href="#docs-library" class="gr-quick-pill" onclick="jumpToCategory('English')">ইংরেজি (৩)</a>
+          <a href="#docs-library" class="gr-quick-pill" onclick="jumpToCategory('Math')">গণিত (৫)</a>
+          <a href="#docs-library" class="gr-quick-pill" onclick="jumpToCategory('GK')">সাধারণ জ্ঞান ও আইসিটি (৩)</a>
+          <a href="#docs-library" class="gr-quick-pill" onclick="jumpToCategory('Strategy')">কৌশল ও প্রিফেস (২)</a>
+          <a href="#strategy" class="gr-quick-pill">তুলনামূলক ছক</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -643,6 +800,27 @@
 
             <div class="gr-progress mb-3">
               <div id="grHeroProgressBar" class="gr-progress-bar" style="width: 0%;"></div>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <div class="gr-kpi-box">
+                  <div class="small text-secondary">পরীক্ষার কাউন্টডাউন</div>
+                  <div id="grCountdownText" class="fw-bold text-dark">লক্ষ্য সেট করুন</div>
+                  <input type="date" id="grExamDateInput" class="form-control form-control-sm mt-1 gr-no-print" aria-label="পরীক্ষার তারিখ" />
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="gr-kpi-box">
+                  <div class="small text-secondary">দৈনিক লক্ষ্য (ঘণ্টা)</div>
+                  <div id="grDailyTargetText" class="fw-bold text-success">৪.০ ঘণ্টা</div>
+                  <select id="grDailyTargetSelect" class="form-select form-select-sm mt-1 gr-no-print" aria-label="দৈনিক পড়ার লক্ষ্য">
+                    <option value="2.5">২.৫ ঘণ্টা (অফিস ডে)</option>
+                    <option value="4.0" selected>৪.০ ঘণ্টা (স্ট্যান্ডার্ড)</option>
+                    <option value="6.0">৬.০ ঘণ্টা (ছুটির দিন)</option>
+                  </select>
+                </div>
+              </div>
             </div>
 
             <div class="small text-secondary d-grid gap-1">
@@ -693,10 +871,14 @@
           </div>
 
           <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-3 border-top gr-no-print">
-            <div class="d-flex flex-wrap gap-2" role="tablist" aria-label="ভিউয়ার মোড">
+            <div class="gr-snap-strip flex-fill" role="tablist" aria-label="ভিউয়ার মোড">
               <button type="button" class="gr-filter-btn is-active" data-viewer-tab="reader">১. রিডার মোড (অফলাইন রেডি)</button>
               <button type="button" class="gr-filter-btn" data-viewer-tab="embed">২. লাইভ এম্বেড (iframe)</button>
               <button type="button" class="gr-filter-btn" data-viewer-tab="notes">৩. ব্যক্তিগত নোটস ও প্রিন্ট</button>
+            </div>
+            <div class="d-flex align-items-center gap-1">
+              <button type="button" id="grFontDecBtn" class="gr-filter-btn" aria-label="অক্ষর ছোট করুন">A-</button>
+              <button type="button" id="grFontIncBtn" class="gr-filter-btn" aria-label="অক্ষর বড় করুন">A+</button>
             </div>
             <span id="grWorkspaceMeta" class="small fw-semibold text-secondary"></span>
           </div>
@@ -793,17 +975,19 @@
       <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
         <div>
           <span class="gr-section-label">সম্পূর্ণ আর্কাইভ</span>
-          <h2 class="fw-bold text-dark mt-1 mb-1" style="font-size: 1.65rem;">মাস্টার ডক লাইব্রেরি (১৪টি গাইড)</h2>
+          <h2 class="fw-bold text-dark mt-1 mb-1" style="font-size: 1.65rem;">মাস্টার ডক লাইব্রেরি (বাংলা, ইংরেজি ও সাধারণ জ্ঞান)</h2>
           <p class="text-secondary mb-0">বিষয় অনুযায়ী ফিল্টার করুন, সম্পন্ন চিহ্নিত করুন অথবা সরাসরি অফলাইন/অনলাইন ভিউয়ারে খুলুন।</p>
         </div>
 
         <div class="d-flex flex-wrap gap-2 gr-no-print" role="tablist" aria-label="ডক ক্যাটাগরি ফিল্টার">
-          <button type="button" class="gr-filter-btn is-active" data-doc-cat="all">সব</button>
-          <button type="button" class="gr-filter-btn" data-doc-cat="Bengali">বাংলা</button>
-          <button type="button" class="gr-filter-btn" data-doc-cat="English">ইংরেজি</button>
-          <button type="button" class="gr-filter-btn" data-doc-cat="Math">গণিত</button>
-          <button type="button" class="gr-filter-btn" data-doc-cat="GK">সাধারণ জ্ঞান ও আইসিটি</button>
-          <button type="button" class="gr-filter-btn" data-doc-cat="Strategy">কৌশল</button>
+          <div class="gr-snap-strip">
+            <button type="button" class="gr-filter-btn is-active" data-doc-cat="all">সব</button>
+            <button type="button" class="gr-filter-btn" data-doc-cat="Bengali">বাংলা</button>
+            <button type="button" class="gr-filter-btn" data-doc-cat="English">ইংরেজি</button>
+            <button type="button" class="gr-filter-btn" data-doc-cat="Math">গণিত</button>
+            <button type="button" class="gr-filter-btn" data-doc-cat="GK">সাধারণ জ্ঞান ও আইসিটি</button>
+            <button type="button" class="gr-filter-btn" data-doc-cat="Strategy">কৌশল</button>
+          </div>
         </div>
       </div>
 
@@ -837,7 +1021,7 @@
       </div>
 
       <div class="gr-card p-3 p-md-4">
-        <div class="d-flex flex-wrap gap-2 mb-4 gr-no-print" id="grDayFilterBar"></div>
+        <div class="gr-snap-strip mb-4 gr-no-print" id="grDayFilterBar"></div>
         <div id="grDayChecklist" class="d-grid gap-2"></div>
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 pt-3 border-top gr-no-print">
           <span class="small text-secondary">পরামর্শ: প্রতিদিন অন্তত ১টি মডেল টেস্ট ও ভুলের খাতা আপডেট করুন।</span>
@@ -867,7 +1051,7 @@
         </div>
       </div>
 
-      <div class="d-flex flex-wrap gap-2 mb-4 gr-no-print" id="grTestModeTabs">
+      <div class="gr-snap-strip mb-4 gr-no-print" id="grTestModeTabs">
         <button type="button" class="gr-filter-btn is-active" data-test-tab="bangla">MCQ: বাংলা</button>
         <button type="button" class="gr-filter-btn" data-test-tab="english">MCQ: ইংরেজি</button>
         <button type="button" class="gr-filter-btn" data-test-tab="math">MCQ: গণিত</button>
@@ -1022,6 +1206,45 @@
       </div>
     </div>
   </footer>
+
+  <!-- =====================================================================
+       MOBILE BOTTOM NAVIGATION BAR & OFFCANVAS MENU
+       ===================================================================== -->
+  <nav class="gr-mobile-nav gr-no-print" aria-label="মোবাইল নেভিগেশন">
+    <a href="#top" class="gr-mobile-nav-btn is-active" data-mob-nav="home">
+      <span>হোম</span>
+    </a>
+    <a href="#docs-library" class="gr-mobile-nav-btn" data-mob-nav="docs">
+      <span>ডকস</span>
+    </a>
+    <a href="#plan" class="gr-mobile-nav-btn" data-mob-nav="plan">
+      <span>৭ দিন</span>
+    </a>
+    <a href="#model-test" class="gr-mobile-nav-btn" data-mob-nav="test">
+      <span>টেস্ট</span>
+    </a>
+    <button type="button" id="grOpenMobileDrawerBtn" class="gr-mobile-nav-btn" data-mob-nav="more">
+      <span>আরও</span>
+    </button>
+  </nav>
+
+  <div id="grMobileDrawer" class="gr-offcanvas d-none gr-no-print" role="dialog" aria-modal="true" aria-label="অতিরিক্ত মেনু">
+    <div class="gr-offcanvas-panel">
+      <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+        <span class="fw-bold text-dark">দ্রুত মেনু ও ব্যাকআপ</span>
+        <button type="button" id="grCloseMobileDrawerBtn" class="gr-filter-btn">বন্ধ</button>
+      </div>
+      <div class="d-grid gap-2 mb-4">
+        <a href="#doc-viewer-workspace" class="gr-btn-outline" onclick="closeMobileDrawer()">ডক ভিউয়ার (অফলাইন)</a>
+        <a href="#strategy" class="gr-btn-outline" onclick="closeMobileDrawer()">ভুলের খাতা ও ছক</a>
+        <button type="button" class="gr-btn-primary" onclick="closeMobileDrawer(); openBackupModal();">ব্যাকআপ / রিস্টোর</button>
+        <button type="button" class="gr-btn-amber" onclick="closeMobileDrawer(); window.print();">প্রিন্ট / PDF</button>
+      </div>
+      <div class="small text-secondary">
+        সব ১৮টি গাইড (বাংলা ব্যাকরণ, সাহিত্য, নির্মিতি, মাস্টার গাইড, ইংরেজি, গণিত, সাধারণ জ্ঞান ও কৌশল) অফলাইন রিডারে সংরক্ষিত আছে।
+      </div>
+    </div>
+  </div>
 
   <!-- =====================================================================
        BACKUP / RESTORE MODAL
@@ -1259,16 +1482,81 @@
       {
         id: "doc-14",
         shortTitle: "Effective Preparation Strategies",
-        title: "প্রস্তুতির কার্যকর কৌশল — মাস্টার গাইড",
+        title: "প্রস্তুতির কার্যকর কৌশল — মাস্টার গাইড (৭ দিনের রিভিশন প্ল্যান ও প্র্যাকটিস টেমপ্লেটসহ)",
         category: "Strategy",
         categoryLabel: "কৌশল",
+        summary: "তুলনামূলক ছক, বিগত বছরের রিপিট, Error Log, স্থায়ী বনাম সাম্প্রতিক তথ্য এবং ৩০টি MCQ মডেল টেস্ট।",
         chapters: ["তুলনামূলক ছক তৈরি", "বিগত বছরের রিপিট ও Error Log", "স্থায়ী বনাম সাম্প্রতিক তথ্য (৭৫–৮০% স্থায়ী)", "৩০টি MCQ মডেল টেস্ট"],
         formulas: ["ভুলের খাতা: বিষয় → ভুল → সঠিক → কারণ"],
         samples: [
           { q: "সাম্প্রতিক তথ্যের সীমা:", a: "স্থায়ী তথ্য আগে পাকা করুন" }
         ],
         tip: "প্রতি ৩ দিন পরপর শুধু ভুলের খাতা রিভিশন দিন।",
-        url: "https://docs.google.com/document/d/1bhj2Z-y_WpPUkti4XzQErJVMu-crVrFa1LtP2FCS4Kw/edit"
+        url: "https://docs.google.com/document/d/1bhj2Z-y_WpPUkti4XzQErJVMu-crVrFa1LtP2FCS4Kw/edit?usp=drivesdk&ouid=111501453906807198859"
+      },
+      {
+        id: "doc-15",
+        shortTitle: "বাংলা ব্যাকরণ MCQ মাস্টার গাইড",
+        title: "১৬-২০ গ্রেড সরকারি চাকরি: বাংলা ব্যাকরণ পূর্ণাঙ্গ MCQ মাস্টার গাইড",
+        category: "Bengali",
+        categoryLabel: "বাংলা",
+        summary: "ধ্বনি, সন্ধি, সমাস, কারক-বিভক্তি, বানান, ণত্ব/ষত্ব-বিধান, বাগধারা ও এক কথায় প্রকাশের পূর্ণাঙ্গ MCQ গাইড।",
+        chapters: ["ধ্বনি, স্বর/ব্যঞ্জন/বিসর্গ সন্ধি", "সমাস ও ব্যাসবাক্য", "কারক ও বিভক্তি নির্ণয়", "শুদ্ধ বানান, ণত্ব ও ষত্ব-বিধান", "বাগধারা, প্রবাদ ও এক কথায় প্রকাশ"],
+        formulas: ["তৎসম শব্দের প্রমিত বানান", "ক্রিয়াকে প্রশ্ন করে কারক নির্ণয়", "সংখ্যাবাচক পূর্বপদ → দ্বিগু সমাস"],
+        samples: [
+          { q: "‘বিদ্যালয়’-এর সন্ধি বিচ্ছেদ:", a: "বিদ্যা + আলয়" },
+          { q: "‘চৌরাস্তা’ কোন সমাস?", a: "দ্বিগু সমাস" }
+        ],
+        tip: "ব্যতিক্রমী সন্ধি ও বানানের জোড়া শব্দ আলাদা নোট করে বারবার পড়ুন।",
+        url: "https://docs.google.com/document/d/1dM5ojxn7f2kLn-VFdtDAvQm-VfjgsWYry2qe1dkv8Ro/edit?usp=drivesdk&ouid=111501453906807198859"
+      },
+      {
+        id: "doc-16",
+        shortTitle: "বাংলা সাহিত্য MCQ মাস্টার গাইড",
+        title: "১৬-২০ গ্রেড সরকারি চাকরি: বাংলা সাহিত্য পূর্ণাঙ্গ MCQ মাস্টার গাইড (৭ দিনের প্রস্তুতি প্ল্যানসহ)",
+        category: "Bengali",
+        categoryLabel: "বাংলা",
+        summary: "প্রাচীন, মধ্য ও আধুনিক যুগ, প্রধান কবি-সাহিত্যিক, ছদ্মনাম, উপাধি, গ্রন্থ ও ৭ দিনের সাহিত্য প্ল্যান।",
+        chapters: ["প্রাচীন যুগ (চর্যাপদ) ও মধ্যযুগ", "আধুনিক যুগের প্রধান কবি ও ঔপন্যাসিক", "ছদ্মনাম, উপাধি ও সাহিত্যিক পরিচিতি", "৭ দিনের বাংলা সাহিত্য রিভিশন প্ল্যান"],
+        formulas: ["ভানুসিংহ ঠাকুর = রবীন্দ্রনাথ", "বীরবল = প্রমথ চৌধুরী", "পরশুরাম = রাজশেখর বসু"],
+        samples: [
+          { q: "‘বিষাদ সিন্ধু’ কার রচনা?", a: "মীর মশাররফ হোসেন" },
+          { q: "‘রূপসী বাংলার কবি’ কে?", a: "জীবনানন্দ দাশ" }
+        ],
+        tip: "যুগভিত্তিক গ্রন্থ ও ছদ্মনামের ছক প্রতিদিন ১০ মিনিট রিভিশন দিন।",
+        url: "https://docs.google.com/document/d/1CyznKIcFtOOiTuL-crIaccTti246KyfYYZyUF-h1DI8/edit?usp=drivesdk&ouid=111501453906807198859"
+      },
+      {
+        id: "doc-17",
+        shortTitle: "বাংলা লিখিত (নির্মিতি) মাস্টার গাইড",
+        title: "১৬-২০ গ্রেড সরকারি চাকরি: বাংলা লিখিত (নির্মিতি) পূর্ণাঙ্গ মাস্টার গাইড (৭ দিনের প্রস্তুতি প্ল্যানসহ)",
+        category: "Bengali",
+        categoryLabel: "বাংলা",
+        summary: "অনুচ্ছেদ, ভাবসম্প্রসারণ, আবেদনপত্র, সারমর্ম/সারাংশ, অনুবাদ ও ৭ দিনের লিখিত অনুশীলন প্ল্যান।",
+        chapters: ["অনুচ্ছেদ ও রচনা কাঠামো", "ভাবসম্প্রসারণ (মূলভাব, ব্যাখ্যা, মন্তব্য)", "দাপ্তরিক ও ব্যক্তিগত আবেদনপত্র", "অনুবাদ ও ৭ দিনের নির্মিতি প্ল্যান"],
+        formulas: ["ভাবসম্প্রসারণ = ৩ অংশ", "আবেদনপত্র = তারিখ, প্রাপক, বিষয়, বক্তব্য, স্বাক্ষর"],
+        samples: [
+          { q: "ভাবসম্প্রসারণের প্রধান অংশ কয়টি?", a: "৩টি" },
+          { q: "‘শাঁখের করাত’ অর্থ:", a: "উভয় সংকট" }
+        ],
+        tip: "নির্দিষ্ট শব্দসীমা ও বানান শুদ্ধতা বজায় রেখে খাতায় লিখে অনুশীলন করুন।",
+        url: "https://docs.google.com/document/d/1l9d7IBWGYJnmVuyP9kuwbwzZ1ImAjmyZsvSIVTfRh4U/edit?usp=drivesdk&ouid=111501453906807198859"
+      },
+      {
+        id: "doc-18",
+        shortTitle: "বাংলা বিষয়াবলি মাস্টার গাইড",
+        title: "বাংলা বিষয়াবলি মাস্টার গাইড — ব্যাকরণ, সাহিত্য, নির্মিতি ও ৭ দিনের প্রস্তুতি",
+        category: "Bengali",
+        categoryLabel: "বাংলা",
+        summary: "ব্যাকরণ, সাহিত্য ও নির্মিতির সমন্বিত মাস্টার গাইড, ৭ দিনের রুটিন এবং ৩০টি MCQ মডেল টেস্ট ও উত্তরমালা।",
+        chapters: ["বাংলা ব্যাকরণ সারসংক্ষেপ", "বাংলা সাহিত্য ও ছদ্মনাম", "নির্মিতি / লিখিত অংশ", "৭ দিনের শিডিউল ও ৩০টি MCQ"],
+        formulas: ["সমার্থক ও বিপরীত শব্দ ছক", "প্রমিত বানান ও কারক যাচাই"],
+        samples: [
+          { q: "‘নকশী কাঁথার মাঠ’ কার লেখা?", a: "জসীম উদ্‌দীন" },
+          { q: "‘চোখের জল’-এ ‘চোখের’ কোন বিভক্তি?", a: "ষষ্ঠী বিভক্তি" }
+        ],
+        tip: "পরীক্ষার আগে এই সমন্বিত গাইড দিয়ে পুরো বাংলা অংশের শেষ মুহূর্তের ঝালাই দিন।",
+        url: "https://docs.google.com/document/d/1tTNA7MDNDaB9GEkbwaoEokNNqFga0SbS2QB3uv268NQ/edit?usp=drivesdk&ouid=111501453906807198859"
       }
     ];
 
@@ -1346,7 +1634,8 @@
       plan: "gr_offline_plan_v2",
       errors: "gr_offline_errors_v2",
       written: "gr_offline_written_v2",
-      backupMeta: "gr_offline_backup_meta_v2"
+      backupMeta: "gr_offline_backup_meta_v2",
+      studyPrefs: "gr_offline_study_prefs_v2"
     };
 
     function readJson(key, fallback) {
@@ -1367,7 +1656,8 @@
         { id: "e1", subject: "কম্পিউটার", topic: "F12", wrong: "Print", right: "Save As", resolved: false },
         { id: "e2", subject: "ইংরেজি", topic: "Preposition", wrong: "Died from cholera", right: "Died of cholera", resolved: false }
       ]),
-      backupMeta: readJson(STORAGE_KEYS.backupMeta, { lastBackup: null })
+      backupMeta: readJson(STORAGE_KEYS.backupMeta, { lastBackup: null }),
+      studyPrefs: readJson(STORAGE_KEYS.studyPrefs, { examDate: "", dailyTarget: "4.0" })
     };
 
     let activeDocCat = "all";
@@ -1380,6 +1670,7 @@
     let activeErrFilter = "all";
     let timerSec = 15 * 60;
     let timerInterval = null;
+    let readerFontPx = 16;
 
     function persistAll() {
       try {
@@ -1389,6 +1680,7 @@
         localStorage.setItem(STORAGE_KEYS.written, JSON.stringify(state.written));
         localStorage.setItem(STORAGE_KEYS.errors, JSON.stringify(state.errors));
         localStorage.setItem(STORAGE_KEYS.backupMeta, JSON.stringify(state.backupMeta));
+        localStorage.setItem(STORAGE_KEYS.studyPrefs, JSON.stringify(state.studyPrefs));
       } catch (e) {
         showToast("স্টোরেজ সীমা পূর্ণ হয়েছে; JSON ব্যাকআপ নিন।");
       }
@@ -1471,9 +1763,45 @@
       document.getElementById("grPlanRatio").textContent = `${doneTasks} / ${totalTasks}`;
       document.getElementById("grPlanBar").style.width = `${planPct}%`;
 
+      const prefs = state.studyPrefs || { examDate: "", dailyTarget: "4.0" };
+      const dateInput = document.getElementById("grExamDateInput");
+      const targetSelect = document.getElementById("grDailyTargetSelect");
+      if (dateInput) dateInput.value = prefs.examDate || "";
+      if (targetSelect) targetSelect.value = prefs.dailyTarget || "4.0";
+
+      const targetNum = Number(prefs.dailyTarget || 4).toFixed(1);
+      document.getElementById("grDailyTargetText").textContent = `${targetNum} ঘণ্টা`;
+
+      const countdownEl = document.getElementById("grCountdownText");
+      if (prefs.examDate) {
+        const targetMs = new Date(`${prefs.examDate}T00:00:00`).getTime();
+        const now = new Date();
+        const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        const diffDays = Math.ceil((targetMs - todayMs) / 86400000);
+        if (Number.isNaN(diffDays)) {
+          countdownEl.textContent = "লক্ষ্য সেট করুন";
+        } else if (diffDays > 0) {
+          countdownEl.textContent = `${diffDays} দিন বাকি`;
+        } else if (diffDays === 0) {
+          countdownEl.textContent = "আজ পরীক্ষা!";
+        } else {
+          countdownEl.textContent = `${Math.abs(diffDays)} দিন অতিক্রান্ত`;
+        }
+      } else {
+        countdownEl.textContent = "লক্ষ্য সেট করুন";
+      }
+
       document.getElementById("grLastBackupText").textContent = state.backupMeta.lastBackup
         ? `শেষ ব্যাকআপ: ${state.backupMeta.lastBackup}`
         : "শেষ ব্যাকআপ: এখনো নেওয়া হয়নি";
+    }
+
+    function jumpToCategory(category) {
+      activeDocCat = category;
+      document.querySelectorAll("[data-doc-cat]").forEach(btn => {
+        btn.classList.toggle("is-active", btn.dataset.docCat === category);
+      });
+      renderDocsLibrary();
     }
 
     /* =====================================================================
@@ -1503,6 +1831,8 @@
       document.getElementById("grWorkspaceMeta").textContent = `ডক ${idx + 1} / ${MASTER_DOCS.length} • অফলাইন রিডার প্রস্তুত`;
 
       // Reader content
+      const sheet = document.querySelector(".gr-reader-sheet");
+      if (sheet) sheet.style.fontSize = `${readerFontPx}px`;
       document.getElementById("grReaderBadge").textContent = `${doc.categoryLabel} • অফলাইন রেডি`;
       document.getElementById("grReaderTitle").textContent = doc.title;
       document.getElementById("grReaderSummary").textContent = doc.summary;
@@ -1880,6 +2210,20 @@
 
     document.getElementById("grGlobalSearch").addEventListener("input", renderDocsLibrary);
 
+    document.getElementById("grExamDateInput").addEventListener("change", e => {
+      state.studyPrefs = Object.assign({}, state.studyPrefs, { examDate: e.target.value || "" });
+      persistAll();
+      updateSummaryProgress();
+      showToast("পরীক্ষার লক্ষ্য তারিখ সংরক্ষিত হয়েছে।");
+    });
+
+    document.getElementById("grDailyTargetSelect").addEventListener("change", e => {
+      state.studyPrefs = Object.assign({}, state.studyPrefs, { dailyTarget: e.target.value || "4.0" });
+      persistAll();
+      updateSummaryProgress();
+      showToast("দৈনিক পড়ার লক্ষ্য আপডেট হয়েছে।");
+    });
+
     document.querySelectorAll("[data-doc-cat]").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("[data-doc-cat]").forEach(b => b.classList.remove("is-active"));
@@ -1919,6 +2263,30 @@
     });
 
     document.getElementById("grSwitchToReaderBtn").addEventListener("click", () => openDocInWorkspace(activeDocId, "reader", false));
+
+    document.getElementById("grFontDecBtn").addEventListener("click", () => {
+      readerFontPx = Math.max(14, readerFontPx - 1);
+      renderWorkspace(false);
+      showToast(`রিডার ফন্ট: ${readerFontPx}px`);
+    });
+
+    document.getElementById("grFontIncBtn").addEventListener("click", () => {
+      readerFontPx = Math.min(22, readerFontPx + 1);
+      renderWorkspace(false);
+      showToast(`রিডার ফন্ট: ${readerFontPx}px`);
+    });
+
+    function closeMobileDrawer() {
+      document.getElementById("grMobileDrawer").classList.add("d-none");
+    }
+
+    document.getElementById("grOpenMobileDrawerBtn").addEventListener("click", () => {
+      document.getElementById("grMobileDrawer").classList.remove("d-none");
+    });
+    document.getElementById("grCloseMobileDrawerBtn").addEventListener("click", closeMobileDrawer);
+    document.getElementById("grMobileDrawer").addEventListener("click", e => {
+      if (e.target.id === "grMobileDrawer") closeMobileDrawer();
+    });
 
     document.getElementById("grSaveDocNoteBtn").addEventListener("click", () => {
       state.docNotes[activeDocId] = document.getElementById("grDocNoteTextarea").value;
@@ -2046,7 +2414,15 @@
 
     document.getElementById("grResetAllDemoBtn").addEventListener("click", () => {
       Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
-      state = { docsDone: {}, docNotes: {}, plan: {}, written: {}, errors: [], backupMeta: { lastBackup: null } };
+      state = {
+        docsDone: {},
+        docNotes: {},
+        plan: {},
+        written: {},
+        errors: [],
+        backupMeta: { lastBackup: null },
+        studyPrefs: { examDate: "", dailyTarget: "4.0" }
+      };
       selectedMcq = {};
       mcqSubmitted = false;
       renderAll();
